@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://github.com/use-py/use-notify/blob/main/README.md
+    about: Installation, usage, supported channels, and the decorator guide.
+  - name: Decorator guide
+    url: https://github.com/use-py/use-notify/blob/main/docs/guide/decorator.md
+    about: Full reference for the @notify decorator.

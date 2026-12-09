@@ -1,0 +1,103 @@
+name: Bug report
+description: Report a problem with use-notify
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in every required field so the issue can be reproduced.
+
+  - type: input
+    id: version
+    attributes:
+      label: use-notify version
+      description: The installed version, e.g. the output of `python -m pip show use-notify` or the version pinned in your requirements.
+      placeholder: "0.4.0"
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      description: The output of `python -V`.
+      placeholder: "3.10.13"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: OS and version, including architecture when relevant.
+      placeholder: "Ubuntu 22.04 x86_64 / macOS 15 arm64 / Windows 11"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Channel type
+      description: Which notification channel is involved?
+      options:
+        - FeiShu (飞书)
+        - Ding (钉钉)
+        - Wechat / WeCom (企业微信)
+        - Bark
+        - Email
+        - Chanify
+        - PushDeer
+        - PushOver
+        - Ntfy
+        - Console
+        - Custom channel
+        - Not channel-specific
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: A minimal code snippet and the exact steps that trigger the problem.
+      placeholder: |
+        1. Configure channel with ...
+        2. Call ...
+        3. Observe ...
+      render: python
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include any provider error response if available.
+    validations:
+      required: true
+
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Traceback
+      description: Paste the full traceback or error output. Remove credentials and tokens before submitting.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Anything else that may help, such as related configuration or when the problem started.
+    validations:
+      required: false

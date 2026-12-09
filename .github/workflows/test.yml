@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        os: [ "ubuntu-latest" ]
+        os: [ "ubuntu-22.04" ]
         python-version: [ "3.8", "3.9", "3.10" ]
     runs-on: ${{ matrix.os }}
     steps:

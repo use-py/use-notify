@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.5.0 - 2026-12-10
+
+### Added
+
+- Add a shared `HttpChannel` base for the HTTP-based channels (Bark, Chanify,
+  DingTalk, Feishu, Ntfy, PushDeer, Pushover, WeChat), replacing the duplicated
+  sync/async send logic in each channel. Unsupported request methods and payload
+  kinds now raise `ValueError` instead of failing obscurely.
+- Add MIT `LICENSE`, `SECURITY.md`, issue and pull request templates,
+  `CONTRIBUTING.md` and `dependabot.yml` to the repository.
+
+### Changed
+
+- **Breaking:** raise the minimum supported Python from 3.8 to 3.11
+  (`requires-python = ">=3.11,<4.0"`); CI now tests 3.11 and 3.12 only.
+- Bump dependencies: anyio 4.12.1 → 4.16.0, certifi 2026.2.25 → 2026.10.18,
+  idna 3.11 → 3.15, and dev tooling (pytest 9.0.3, pytest-asyncio 1.5.0,
+  black 26.10.1, pylint 4.0.9, virtualenv 21.14.13, filelock 4.4.2).
+- Published metadata now declares `Requires-Python: >=3.11,<4.0` and
+  `License: MIT`; previous releases still advertise Python 3.8 and no license.
+
+### Tests
+
+- Cover the shared HTTP transport, including rejection of unsupported methods
+  and payload kinds. The suite now runs 129 tests.
+
 ## 0.4.0 - 2026-07-11
 
 ### Added

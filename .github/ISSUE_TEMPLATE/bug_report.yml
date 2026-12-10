@@ -13,7 +13,7 @@ body:
     attributes:
       label: use-notify version
       description: The installed version, e.g. the output of `python -m pip show use-notify` or the version pinned in your requirements.
-      placeholder: "0.4.0"
+      placeholder: "0.5.0"
     validations:
       required: true
 

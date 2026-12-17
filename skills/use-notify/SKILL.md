@@ -7,7 +7,7 @@ description: "当需要用 use-notify 给 Python 任务或服务加通知、在 
 
 # use-notify
 
-基准版本：**use-notify 0.5.0**（tag `0.5.0`，对应 2026-12-11 的 `main`）。Python 下限 **3.11**。
+基准版本：**use-notify 0.5.1**（tag `0.5.1`，对应 2026-12-17 的 `main`）。Python 下限 **3.11**。
 本文件以仓库 `src/`、`pyproject.toml`、README 和 `tests/` 为准；示例使用可注入的测试渠道或只验证构造、格式化与导入，不发送真实外部通知。
 
 ## When to use / When not to use
@@ -32,7 +32,7 @@ description: "当需要用 use-notify 给 Python 任务或服务加通知、在 
 pip install use-notify
 ```
 
-预期：`pip show use-notify` 显示 `0.5.0`。运行时依赖只有 `httpx` 和 `usepy>=0.4.0`；没有可选 extras，所有渠道类都随主包导入。
+预期：`pip show use-notify` 显示 `0.5.1`。运行时依赖只有 `httpx` 和 `usepy>=0.4.0`；没有可选 extras，所有渠道类都随主包导入。
 
 | 依赖 | 用途 |
 | --- | --- |
@@ -316,7 +316,7 @@ uv sync
 uv run pytest -q
 ```
 
-2026-12-11 在 tag `0.5.0` 上的预期结果是 `129 passed`。
+2026-12-17 在 tag `0.5.1` 上的预期结果是 `130 passed`。
 
 隔离环境验证（不要复用仓库 `.venv`）：
 
@@ -330,7 +330,7 @@ uv pip install --python /tmp/use-notify-skill-venv/bin/python .
 如果要核对已发布版本，把安装命令替换为：
 
 ```bash
-uv pip install --python /tmp/use-notify-skill-venv/bin/python "use-notify==0.5.0"
+uv pip install --python /tmp/use-notify-skill-venv/bin/python "use-notify==0.5.1"
 ```
 
 ```python
@@ -381,8 +381,8 @@ print(f"public API OK: {len(REQUIRED)} names, {len(CHANNELS)} channel symbols")
 
 ## Version & compatibility
 
-- **基准**：`use-notify 0.5.0`（tag/branch commit `1ec9121`，2026-12-11）；包元数据要求 Python `>=3.11,<4.0`，MIT。
-- **Python 边界**：0.5.0 只声明 3.11 和 3.12 classifiers；不要按旧教程假设 Python 3.8 可用。
+- **基准**：`use-notify 0.5.1`（tag/branch commit `622b6c3`，2026-12-17）；包元数据要求 Python `>=3.11,<4.0`，MIT。
+- **Python 边界**：0.5.1 只声明 3.11 和 3.12 classifiers；不要按旧教程假设 Python 3.8 可用。
 - **依赖边界**：`httpx` 和 `usepy>=0.4.0` 都没有本仓库设定的上限；HTTP 行为可能随 httpx 大版本变化。对生产应用约束完整依赖版本。
 - **0.x 稳定性**：项目仍是 0.x，minor 版本可能承载 breaking change；建议约束为 `use-notify>=0.5,<0.6`。
 - **渠道外部 API**：本文件只覆盖当前实现；供应商文档变更、webhook 限流或 SMTP 策略不受本包版本控制。
